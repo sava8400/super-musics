@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Super Music</title>
+<meta name="claude:search" content="Лендинг и каталог песен музыкального приложения Super Music. Оригинальные треки по жанрам и онлайн-каталог Jamendo с поиском по Client ID, избранное, перемешивание, повтор, громкость. Тёмный стиль в духе Spotify с зелёными акцентами.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#121212;--panel:#181818;--card:#242424;--line:#333;--text:#fff;--muted:#b3b3b3;--green:#1ed760;--on-green:#000;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121212;--panel:#181818;--card:#242424;--line:#333;--text:#fff;--muted:#b3b3b3;--green:#1ed760;--on-green:#000}}
+:root[data-theme="dark"]{--bg:#121212;--panel:#181818;--card:#242424;--line:#333;--text:#fff;--muted:#b3b3b3;--green:#1ed760;--on-green:#000}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-weight:800;letter-spacing:.2px;display:flex;gap:10px;align-items:center}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--green);display:grid;place-items:center;color:var(--on-green);font-style:normal}
+nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:15px}
+nav a:hover,nav a:focus-visible{color:var(--text)}
+.hero{padding:56px 0 40px}
+h1{font-size:clamp(44px,11vw,104px);line-height:.95;margin:0 0 20px;font-weight:900;letter-spacing:-2px}
+h1 span{display:block;color:var(--green)}
+.lead{max-width:34em;color:var(--muted);font-size:18px;margin:0 0 28px}
+.btn{display:inline-block;border:0;border-radius:50px;padding:14px 28px;font:700 16px inherit;font-family:inherit;cursor:pointer;text-decoration:none;background:var(--green);color:var(--on-green)}
+.btn.ghost{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--muted)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+h2{font-size:30px;margin:0 0 6px}
+section{padding:36px 0}
+.sub{color:var(--muted);margin:0 0 20px}
+.player{background:var(--panel);border-radius:16px;padding:20px;display:grid;grid-template-columns:minmax(0,320px) 1fr;gap:24px}
+.now{text-align:center}
+.art{aspect-ratio:1;border-radius:12px;background:linear-gradient(135deg,#1f4d33,#242424);display:grid;place-items:center;font-size:72px;overflow:hidden;box-shadow:0 14px 40px #0008}
+.art img{width:100%;height:100%;object-fit:cover}
+.ttl{font-weight:800;font-size:20px;margin:14px 0 2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.art2{color:var(--muted);font-size:14px;min-height:21px}
+input[type=range]{width:100%;accent-color:var(--green)}
+.time{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}
+.ctl{display:flex;justify-content:center;align-items:center;gap:8px;margin:8px 0}
+.ic{background:none;border:0;color:var(--text);font-size:22px;width:46px;height:46px;border-radius:50%;cursor:pointer}
+.ic.on{color:var(--green)}
+.play{background:#fff;color:#000;width:64px;height:64px;font-size:26px}
+.vol{display:flex;gap:10px;align-items:center;color:var(--muted)}
+.right h3{margin:0 0 10px;font-size:16px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tools input[type=text],.tools input[type=search]{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:50px;padding:11px 16px;font:inherit}
+ul{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto}
+li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:8px;cursor:pointer}
+li:hover,li:focus-visible{background:var(--card)}
+li.cur .n{color:var(--green)}
+li .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+li small{display:block;color:var(--muted);font-weight:400}
+li .f{background:none;border:0;color:var(--muted);font-size:18px;cursor:pointer}
+li .f.on{color:var(--green)}
+.msg{color:var(--muted);font-size:14px;padding:6px 2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.card{background:var(--panel);border-radius:12px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+ol{padding-left:20px;color:var(--muted)}
+ol b{color:var(--text)}
+code{background:var(--card);padding:2px 6px;border-radius:5px;color:var(--text)}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;color:var(--muted);font-size:14px}
+@media (max-width:760px){.player{grid-template-columns:1fr}nav{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.chip{border:0;border-radius:50px;padding:7px 14px;background:var(--card);color:var(--text);cursor:pointer;font:inherit;font-size:14px}.chip.on{background:var(--green);color:var(--on-green);font-weight:700}.cv{width:44px;height:44px;border-radius:6px;display:grid;place-items:center;flex:none;color:#fff8}li .d{color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div class="logo"><i>♪</i>Super Music</div><nav><a href="#player">Каталог</a><a href="#features">Возможности</a><a href="#install">Установка</a></nav></header>
+
+<div class="hero">
+<h1>Super<span>Music</span></h1>
+<p class="lead">Ваша музыка с телефона и бесплатный каталог Jamendo в одном тёмном плеере. Локальные файлы играют без интернета и без ключей.</p>
+<div class="btns"><a class="btn" href="#install">Скачать приложение</a><a class="btn ghost" href="#player">Открыть каталог</a></div>
+</div>
+
+<section id="player">
+<h2>Каталог песен</h2>
+<p class="sub">Нажмите на песню, чтобы включить. Оригинальные треки Super Music играют без интернета, а вкладка Jamendo ищет живую музыку по вашему Client ID.</p>
+<div class="player">
+<div class="now">
+<div class="art" id="art">♪</div>
+<div class="ttl" id="ttl">Выберите песню</div>
+<div class="art2" id="art2">Каталог справа</div>
+<input type="range" id="seek" min="0" max="48" value="0" step="1" aria-label="Перемотка">
+<div class="time"><span id="cur">0:00</span><span id="dur">0:48</span></div>
+<div class="ctl">
+<button class="ic" id="shuf" aria-label="Перемешать" title="Перемешать">⇄</button>
+<button class="ic" id="prev" aria-label="Предыдущий">⏮</button>
+<button class="ic play" id="pp" aria-label="Играть или пауза">▶</button>
+<button class="ic" id="next" aria-label="Следующий">⏭</button>
+<button class="ic" id="rep" aria-label="Повтор" title="Повтор">⟲</button>
+</div>
+<div class="vol"><span aria-hidden="true">🔈</span><input type="range" id="vol" min="0" max="1" step="0.01" value="0.8" aria-label="Громкость"></div>
+</div>
+<div class="right">
+<h3>Каталог</h3>
+<div class="tools"><input type="search" id="q" placeholder="Название или исполнитель"></div>
+<div class="chips" id="chips"></div>
+<div class="tools">
+<input type="text" id="cid" placeholder="Jamendo Client ID" autocomplete="off">
+<button class="btn ghost" id="go" style="padding:10px 18px">Найти в Jamendo</button>
+</div>
+<div class="msg" id="jmsg">Введите Client ID с devportal.jamendo.com. Поиск берёт текст из строки выше, пустая строка показывает популярное.</div>
+<ul id="list"></ul>
+<div class="msg" id="empty">Ничего не найдено.</div>
+</div>
+</div>
+</section>
+
+<section id="features">
+<h2>Что умеет приложение</h2>
+<p class="sub">Android 8 и новее, включая Android 16.</p>
+<div class="grid">
+<div class="card"><h3>Ваши файлы</h3><p>MP3, FLAC, WAV и другие форматы, без интернета и без регистрации.</p></div>
+<div class="card"><h3>Каталог Jamendo</h3><p>Легальная бесплатная музыка. Свой Client ID вводится в настройках.</p></div>
+<div class="card"><h3>Плейлисты и избранное</h3><p>Собирайте подборки, отмечайте любимое сердечком. Всё сохраняется.</p></div>
+<div class="card"><h3>Фон и экран блокировки</h3><p>Музыка играет при выключенном экране, кнопки есть в шторке уведомлений.</p></div>
+</div>
+</section>
+
+<section id="install">
+<h2>Установка на Android</h2>
+<ol>
+<li><b>Соберите APK.</b> Загрузите проект в GitHub, во вкладке Actions скачайте артефакт <code>SuperMusic-debug-apk</code>.</li>
+<li><b>Откройте APK</b> из «Файлов» и разрешите установку из этого источника.</li>
+<li><b>Разрешите доступ к музыке</b> и уведомлениям при первом запуске.</li>
+<li><b>Для каталога</b> откройте «Настройки» и вставьте Client ID.</li>
+</ol>
+</section>
+<footer>Super Music. Музыка из Jamendo распространяется по лицензиям Creative Commons.</footer>
+</div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var SR=22050,DUR=48;
+var SC={min:[0,2,3,5,7,8,10],maj:[0,2,4,5,7,9,11],pen:[0,2,4,7,9]};
+var CAT=[
+{n:"Неоновый рассвет",a:"Нова",g:"Электроника",bpm:122,root:57,sc:"min",hat:1,k:1,tb:1,seed:11,hue:285},
+{n:"Ночная магистраль",a:"Нова",g:"Электроника",bpm:128,root:53,sc:"min",hat:1,k:1,tb:1,seed:23,hue:215},
+{n:"Орбита",a:"Космонавт Лис",g:"Электроника",bpm:118,root:60,sc:"pen",hat:1,k:1,tb:0,seed:37,hue:170},
+{n:"Пульс",a:"Космонавт Лис",g:"Электроника",bpm:132,root:55,sc:"min",hat:1,k:1,tb:1,seed:41,hue:340},
+{n:"Кофе в три часа",a:"Лунный Кот",g:"Лоу-фай",bpm:78,root:57,sc:"pen",hat:1,k:1,tb:0,seed:53,hue:30},
+{n:"Тихий дождь",a:"Лунный Кот",g:"Лоу-фай",bpm:72,root:62,sc:"maj",hat:1,k:1,tb:0,seed:61,hue:200},
+{n:"Бит под луной",a:"Мягкий Сигнал",g:"Лоу-фай",bpm:84,root:52,sc:"min",hat:1,k:1,tb:0,seed:73,hue:255},
+{n:"Северное сияние",a:"Эхо Тундры",g:"Амбиент",bpm:60,root:57,sc:"pen",hat:0,k:0,tb:0,seed:89,hue:150},
+{n:"Стеклянный город",a:"Эхо Тундры",g:"Амбиент",bpm:56,root:50,sc:"min",hat:0,k:0,tb:0,seed:97,hue:190},
+{n:"Полёт над облаками",a:"Тихий Океан",g:"Амбиент",bpm:64,root:60,sc:"maj",hat:0,k:0,tb:0,seed:101,hue:220},
+{n:"Летний ветер",a:"Марина Берег",g:"Поп",bpm:110,root:60,sc:"maj",hat:1,k:1,tb:1,seed:113,hue:48},
+{n:"Зелёный свет",a:"Марина Берег",g:"Поп",bpm:116,root:62,sc:"maj",hat:1,k:1,tb:1,seed:127,hue:135}
+].map(function(t,i){return{id:"g"+i,n:t.n,a:t.a,g:t.g,hue:t.hue,dur:DUR,gen:t}});
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function render(t){
+var n=SR*DUR,o=new Float32Array(n),r=rng(t.seed),st=30/t.bpm,sc=SC[t.sc],prog=[0,3,4,2],deg=2,q=sc.length;
+function f(m){return 440*Math.pow(2,(m-69)/12)}
+function pm(d,oct){return t.root+12*oct+12*Math.floor(d/q)+sc[((d%q)+q)%q]}
+function note(s,fr,len,v,tb){var i0=Math.floor(s*SR),L=Math.floor(len*SR),w=2*Math.PI*fr/SR;
+for(var i=0;i<L&&i0+i<n;i++){var e=Math.min(1,i/220)*Math.exp(-3.2*i/L),p=w*i,x=Math.sin(p);
+if(tb)x+=.35*Math.sin(2*p)+.18*Math.sin(3*p);o[i0+i]+=x*e*v}}
+function kick(s){var i0=Math.floor(s*SR),ph=0;for(var i=0;i<.25*SR&&i0+i<n;i++){var tt=i/SR;ph+=2*Math.PI*(45+90*Math.exp(-tt*30))/SR;o[i0+i]+=Math.sin(ph)*Math.exp(-tt*12)*.5}}
+function hat(s){var i0=Math.floor(s*SR);for(var i=0;i<.04*SR&&i0+i<n;i++){o[i0+i]+=(r()*2-1)*Math.exp(-i/SR*120)*.06}}
+var steps=Math.floor(DUR/st);
+for(var k=0;k<steps;k++){var s=k*st,cr=prog[Math.floor(k/8)%4];
+if(k%4===0)note(s,f(pm(cr,-1)),st*3.5,.3,0);
+if(k%8===0)[0,2,4].forEach(function(j){note(s,f(pm(cr+j,0)),st*7,.07,0)});
+if(r()<.7){deg=Math.max(0,Math.min(9,deg+Math.floor(r()*5)-2));note(s,f(pm(deg,1)),st*(r()<.3?2:1)*1.6,.16,t.tb)}
+if(t.k&&k%2===0)kick(s);
+if(t.hat&&k%2===1)hat(s)}
+var pk=0,i;for(i=0;i<n;i++){var a=Math.abs(o[i]);if(a>pk)pk=a}
+var g=.85/(pk||1),fade=Math.floor(1.5*SR);
+for(i=0;i<n;i++){o[i]*=g;if(i>n-fade)o[i]*=(n-i)/fade}
+return o}
+function wav(d){var n=d.length,b=new ArrayBuffer(44+n*2),v=new DataView(b);
+function w(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}
+w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,SR,true);v.setUint32(28,SR*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+for(var i=0;i<n;i++){v.setInt16(44+i*2,Math.max(-1,Math.min(1,d[i]))*32767,true)}
+return URL.createObjectURL(new Blob([b],{type:"audio/wav"}))}
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function fmt(s){s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function grad(h){return"linear-gradient(135deg,hsl("+h+",65%,38%),hsl("+(h+40)+",60%,18%))"}
+function cover(el,it){el.style.background=grad(it.hue||150);el.textContent="♪";if(it.img){var im=document.createElement("img");im.alt="";im.src=it.img;im.onerror=function(){im.remove()};el.appendChild(im)}}
+var a=new Audio(),online=[],favs=[],cur=null,shuffle=false,rep=0,genre="Все",qs="",view=[];
+try{favs=JSON.parse(ls("sm_fav2")||"[]")}catch(e){}
+function isFav(it){return favs.some(function(f){return f.id===it.id})}
+function saveFavs(){ls("sm_fav2",JSON.stringify(favs.map(function(f){return{id:f.id,n:f.n,a:f.a,g:f.g,hue:f.hue,dur:f.dur,img:f.img,url:f.url,gi:f.gen?+f.id.slice(1):undefined}})))}
+favs=favs.map(function(f){return f.gi!==undefined?CAT[f.gi]:f}).filter(Boolean);
+var vol=parseFloat(ls("sm_vol"));if(isNaN(vol))vol=.8;a.volume=vol;$("vol").value=vol;
+var cid=ls("sm_cid");if(cid)$("cid").value=cid;
+function chips(){var gs=["Все","Избранное","Jamendo"].concat(CAT.map(function(c){return c.g}).filter(function(x,i,r){return r.indexOf(x)===i}));
+$("chips").innerHTML="";gs.forEach(function(g){var b=document.createElement("button");b.className="chip"+(g===genre?" on":"");b.textContent=g;b.onclick=function(){genre=g;chips();list()};$("chips").appendChild(b)})}
+function list(){
+var src=genre==="Избранное"?favs:genre==="Jamendo"?online:genre==="Все"?CAT.concat(online):CAT.filter(function(c){return c.g===genre});
+var s=qs.toLowerCase();
+view=src.filter(function(c){return!s||(c.n+" "+c.a).toLowerCase().indexOf(s)>=0});
+var u=$("list");u.innerHTML="";
+view.forEach(function(it){var li=document.createElement("li");li.tabIndex=0;if(cur&&it.id===cur.id)li.className="cur";
+li.innerHTML='<div class="cv"></div><div class="n">'+esc(it.n)+'<small>'+esc(it.a)+' · '+esc(it.g)+'</small></div><span class="d">'+fmt(it.dur)+'</span><button class="f'+(isFav(it)?" on":"")+'" aria-label="В избранное">'+(isFav(it)?"♥":"♡")+'</button>';
+cover(li.querySelector(".cv"),it);
+li.onclick=function(){play(it)};li.onkeydown=function(e){if(e.key==="Enter")play(it)};
+li.querySelector(".f").onclick=function(e){e.stopPropagation();if(isFav(it))favs=favs.filter(function(f){return f.id!==it.id});else favs.push(it);saveFavs();list()};
+u.appendChild(li)});
+$("empty").style.display=view.length?"none":"block"}
+function play(it){
+cur=it;$("ttl").textContent=it.n;$("art2").textContent=it.a+" · "+it.g;cover($("art"),it);list();
+function go(){
+a.src=it.url;a.play().catch(function(){});
+if("mediaSession"in navigator){navigator.mediaSession.metadata=new MediaMetadata({title:it.n,artist:it.a,album:it.g,artwork:it.img?[{src:it.img}]:[]})}}
+if(it.gen&&!it.url){$("art2").textContent="Загрузка…";setTimeout(function(){if(cur!==it)return;it.url=wav(render(it.gen));$("art2").textContent=it.a+" · "+it.g;go()},30)}else go()}
+function step(dir){
+if(!view.length)return null;
+var p=view.findIndex(function(x){return cur&&x.id===cur.id});
+if(shuffle&&view.length>1){var n;do{n=view[Math.floor(Math.random()*view.length)]}while(cur&&n.id===cur.id);return n}
+var n2=p+dir;
+if(n2>=view.length)return rep===1?view[0]:null;
+if(n2<0)return view[0];
+return view[n2]}
+function next(){var n=step(1);if(n)play(n);else a.pause()}
+function prev(){if(a.currentTime>3){a.currentTime=0;return}var n=step(-1);if(n)play(n)}
+$("pp").onclick=function(){if(!cur){if(view.length)play(view[0]);return}a.paused?a.play():a.pause()};
+$("next").onclick=next;$("prev").onclick=prev;
+$("shuf").onclick=function(){shuffle=!shuffle;this.classList.toggle("on",shuffle)};
+$("rep").onclick=function(){rep=(rep+1)%3;this.classList.toggle("on",rep>0);this.textContent=rep===2?"⟲¹":"⟲"};
+$("vol").oninput=function(){vol=parseFloat(this.value);a.volume=vol;ls("sm_vol",this.value)};
+$("seek").oninput=function(){a.currentTime=parseFloat(this.value)};
+$("q").oninput=function(){qs=this.value.trim();list()};
+a.onplay=function(){$("pp").textContent="⏸"};
+a.onpause=function(){$("pp").textContent="▶"};
+a.onloadedmetadata=function(){$("seek").max=Math.floor(a.duration)||0;$("dur").textContent=fmt(a.duration)};
+a.ontimeupdate=function(){if(document.activeElement!==$("seek"))$("seek").value=Math.floor(a.currentTime);$("cur").textContent=fmt(a.currentTime)};
+a.onended=function(){if(rep===2){a.currentTime=0;a.play()}else next()};
+if("mediaSession"in navigator){
+navigator.mediaSession.setActionHandler("play",function(){a.play()});
+navigator.mediaSession.setActionHandler("pause",function(){a.pause()});
+navigator.mediaSession.setActionHandler("nexttrack",next);
+navigator.mediaSession.setActionHandler("previoustrack",prev)}
+function jam(){
+var id=$("cid").value.trim(),m=$("jmsg");
+if(!id){m.textContent="Введите Client ID.";return}
+ls("sm_cid",id);m.textContent="Ищем…";
+var url="https://api.jamendo.com/v3.0/tracks/?client_id="+encodeURIComponent(id)+"&format=json&limit=30&audioformat=mp32&imagesize=300&order="+(qs?"relevance&search="+encodeURIComponent(qs):"popularity_week");
+fetch(url).then(function(r){return r.json()}).then(function(j){
+if(j.headers&&j.headers.status!=="success"){m.textContent="Jamendo: "+(j.headers.error_message||"проверьте Client ID");return}
+online=(j.results||[]).filter(function(o){return o.audio}).map(function(o){return{id:"j"+o.id,n:o.name,a:o.artist_name,g:"Jamendo",hue:150,img:o.image,url:o.audio,dur:o.duration}});
+m.textContent=online.length?"Найдено треков: "+online.length:"Ничего не найдено.";
+genre="Jamendo";chips();list()
+}).catch(function(){m.textContent="Не удалось связаться с Jamendo. Проверьте интернет и Client ID."})}
+$("go").onclick=jam;
+$("q").onkeydown=function(e){if(e.key==="Enter"&&genre==="Jamendo")jam()};
+chips();list();
+})();
+</script>
+</body>
+</html>
